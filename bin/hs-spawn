@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# hs-spawn T<n> [base-branch]
+# Create a git worktree for a worker task and start a worker Claude Code session in it.
+#   - worktree: ../<repo>-T<n>, branch: hs/T<n> (reused if it already exists)
+#   - runs <repo>/.claude/worktree-setup.sh inside the new worktree if present
+#   - inside tmux: opens a new window named T<n> running the worker
+#   - HS_TERMINAL=terminal|iterm (macOS): opens a new Terminal/iTerm window instead
+#   - otherwise: prints the command to paste into a new terminal tab
+set -euo pipefail
+
+TASK="${1:?usage: hs-spawn T<n> [base-branch]}"
+ROOT="$(git rev-parse --show-toplevel)"
+COMMON="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
+MAIN="$(dirname "$COMMON")"            # main worktree, even if called from a linked one
+BASE="${2:-$(git -C "$MAIN" branch --show-current)}"
+BRIEF="$MAIN/.claude/orchestra/tasks/$TASK.md"
+REPO_NAME="$(basename "$MAIN")"
+WT="$(dirname "$MAIN")/$REPO_NAME-$TASK"
+BRANCH="hs/$TASK"
+
+[ -f "$BRIEF" ] || { echo "brief not found: $BRIEF (run /orchestrate first)"; exit 1; }
+[ "$ROOT" = "$MAIN" ] || echo "note: using main worktree $MAIN"
+
+if [ -d "$WT" ]; then
+  echo "worktree exists: $WT (reusing)"
+elif git -C "$MAIN" show-ref --verify --quiet "refs/heads/$BRANCH"; then
+  git -C "$MAIN" worktree add "$WT" "$BRANCH"
+else
+  git -C "$MAIN" worktree add -b "$BRANCH" "$WT" "$BASE"
+fi
+
+mkdir -p "$MAIN/.claude/orchestra/status" "$MAIN/.claude/orchestra/inbox"
+
+if [ -x "$MAIN/.claude/worktree-setup.sh" ]; then
+  echo "running worktree-setup.sh in $WT"
+  (cd "$WT" && "$MAIN/.claude/worktree-setup.sh") || echo "warning: worktree-setup.sh failed; worker should run setup itself"
+fi
+
+CMD="cd \"$WT\" && claude \"/worker $BRIEF\""
+
+if [ -n "${TMUX:-}" ]; then
+  tmux new-window -n "$TASK" -c "$WT" "claude \"/worker $BRIEF\"; exec \$SHELL"
+  echo "spawned $TASK in tmux window '$TASK' ($WT, branch $BRANCH)"
+elif [ "${HS_TERMINAL:-}" = "terminal" ] && command -v osascript >/dev/null; then
+  osascript -e "tell application \"Terminal\" to do script \"$(printf '%s' "$CMD" | sed 's/"/\\"/g')\""
+  echo "spawned $TASK in a new Terminal window"
+elif [ "${HS_TERMINAL:-}" = "iterm" ] && command -v osascript >/dev/null; then
+  osascript <<EOF
+tell application "iTerm"
+  set w to (create window with default profile)
+  tell current session of w to write text "$(printf '%s' "$CMD" | sed 's/"/\\"/g')"
+end tell
+EOF
+  echo "spawned $TASK in a new iTerm window"
+else
+  echo "worktree ready: $WT (branch $BRANCH). Open a new terminal tab and run:"
+  echo "  $CMD"
+fi
