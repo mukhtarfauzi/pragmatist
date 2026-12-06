@@ -1,5 +1,5 @@
 ---
-description: Save the current task state to .claude/handoff.md so you can /clear and continue cheaply with /pickup
+description: Save the current task state to .claude/handoff.md so you can /clear and continue cheaply with /harness:pickup
 argument-hint: "[optional focus for the next session]"
 ---
 
@@ -35,4 +35,4 @@ branch: <current branch>
 <exact commands>
 ```
 
-Then reply in one line: handoff saved, and tell the user they can now run `/clear` followed by `/pickup`.
+Then reply in one line: handoff saved, and tell the user they can now run `/clear` followed by `/harness:pickup`.

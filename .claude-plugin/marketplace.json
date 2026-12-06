@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "claude-harness",
+  "description": "claude-harness: a token-lean Claude Code workflow plugin.",
+  "owner": {
+    "name": "claude-harness"
+  },
+  "plugins": [
+    {
+      "name": "harness",
+      "source": "./",
+      "description": "Token-lean working rules, guard + auto-format hooks, handoff/pickup, explorer/reviewer subagents, and parent/worker session orchestration.",
+      "category": "productivity"
+    }
+  ]
+}

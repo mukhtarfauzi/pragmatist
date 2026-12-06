@@ -1,6 +1,6 @@
 ---
 name: session-orchestration
-description: Protocol for running one parent Claude Code session that coordinates several visible child (worker) sessions in git worktrees, communicating only through small files. Use with /orchestrate, /worker, /board and /integrate, or whenever the user wants parallel sessions they can watch.
+description: Protocol for running one parent Claude Code session that coordinates several visible child (worker) sessions in git worktrees, communicating only through small files. Use with /harness:orchestrate, /harness:worker, /harness:board and /harness:integrate, or whenever the user wants parallel sessions they can watch.
 ---
 
 # Parent/child session orchestration
@@ -11,7 +11,7 @@ small files. This keeps every context small, which is what keeps it cheap and sh
 
 ## When it is worth it (check before starting)
 Use only if the work splits into streams that are independent, each roughly 30+ minutes, touching mostly
-different files. Otherwise tell the user a single session (plus the `explorer` subagent) is cheaper, and stop.
+different files. Otherwise tell the user a single session (plus the `harness:explorer` subagent) is cheaper, and stop.
 Cost scales with the number of sessions: 4 workers is about 4x the tokens.
 
 ## Shared directory
@@ -51,9 +51,9 @@ Use `templates/status.md`. `state:` is one of `in-progress`, `blocked`, `needs-r
 Checkpoints: after the first plan, after each meaningful milestone, when blocked, and when done.
 
 ## Spawning
-From the main worktree: `hs-spawn T1 [base-branch]` (in the harness `bin/`). It creates `../<repo>-T1` on branch
+From the main worktree: `hs-spawn T1 [base-branch]` (the plugin's `bin/`, on the Bash tool's PATH while the plugin is enabled). It creates `../<repo>-T1` on branch
 `hs/T1`, runs `.claude/worktree-setup.sh` if the repo has one (e.g. `flutter pub get`, `npm ci`), and opens a
-tmux window running `claude "/worker <abs brief path>"`. Outside tmux it prints the command for the user to
+tmux window running `claude "/harness:worker <abs brief path>"`. Outside tmux it prints the command for the user to
 paste into a new terminal tab.
 
 ## Integration

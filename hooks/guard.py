@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-"""PreToolUse hook (Bash): block clearly destructive commands, ask for risky ones.
+"""PreToolUse hook (Bash, Read): block clearly destructive commands and secret reads, ask for risky ones.
 
-Exit code 2 blocks the command and shows the reason to Claude.
+Exit code 2 blocks the call and shows the reason to Claude.
 A JSON "ask" decision makes Claude Code ask you before running it.
+A plugin cannot ship permission rules, so this hook also stands in for the Read deny rules.
 """
 import json
+import os
 import re
 import sys
+
+# file names the Read tool must not open (templates such as .env.example stay readable)
+SECRET_FILE = re.compile(
+    r"^\.env(\.(?!(example|sample|template)$)[\w.-]+)?$|\.(pem|p12|keystore|jks)$|^key\.properties$",
+    re.IGNORECASE,
+)
 
 BLOCK = [
     (r"\brm\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r)\b[^;&|]*\s(/|~|\$HOME|/\*|~/\*)(\s|$)",
@@ -34,7 +42,14 @@ def main():
         data = json.load(sys.stdin)
     except Exception:
         return 0
-    cmd = (data.get("tool_input") or {}).get("command", "")
+    tool_input = data.get("tool_input") or {}
+    if data.get("tool_name") == "Read":
+        name = os.path.basename(tool_input.get("file_path", ""))
+        if SECRET_FILE.search(name):
+            print("[harness guard] Reading secret files is blocked.", file=sys.stderr)
+            return 2
+        return 0
+    cmd = tool_input.get("command", "")
     if not cmd:
         return 0
     for pattern, reason in BLOCK:

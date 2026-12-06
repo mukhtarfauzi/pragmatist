@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "harness",
+  "version": "2.0.0",
+  "description": "Token-lean working rules, machine-enforced guardrails (guard + auto-format hooks), handoff/pickup, a cheap explorer and a reviewer subagent, and parent/worker session orchestration over git worktrees.",
+  "keywords": ["workflow", "guardrails", "hooks", "handoff", "orchestration", "worktree", "token-efficiency"]
+}

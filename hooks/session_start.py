@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""SessionStart hook: inject a tiny, high-value context line (stdout goes to Claude).
+"""SessionStart hook: inject the harness working rules plus one status line (stdout goes to Claude).
 
-Kept deliberately short (a few lines) because it is paid for on every session.
+The rules (rules/core.md) replace a global CLAUDE.md, which a plugin cannot ship. They are
+skipped on `resume` (already in the transcript) and can be turned off with HARNESS_RULES=0.
+Everything here is paid for on every session, so keep it short.
 """
 import glob
 import json
@@ -27,6 +29,14 @@ def main():
     cwd = data.get("cwd") or os.getcwd()
     lines = []
 
+    if data.get("source") != "resume" and os.environ.get("HARNESS_RULES") != "0":
+        rules = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules", "core.md")
+        try:
+            with open(rules, encoding="utf-8") as f:
+                print(f.read().strip() + "\n")
+        except OSError:
+            pass
+
     branch = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd)
     if branch:
         dirty = git(["status", "--porcelain"], cwd)
@@ -36,7 +46,7 @@ def main():
     root = git(["rev-parse", "--show-toplevel"], cwd) or cwd
     handoff = os.path.join(root, ".claude", "handoff.md")
     if os.path.isfile(handoff):
-        lines.append("A handoff from a previous session exists at .claude/handoff.md; offer /pickup if the user's task matches.")
+        lines.append("A handoff from a previous session exists at .claude/handoff.md; offer /harness:pickup if the user's task matches.")
 
     status_files = glob.glob(os.path.join(root, ".claude", "orchestra", "status", "*.md"))
     if status_files:
@@ -50,10 +60,11 @@ def main():
                 s = "unknown"
             states[s] = states.get(s, 0) + 1
         summary = ", ".join(f"{v} {k}" for k, v in sorted(states.items()))
-        lines.append(f"orchestra: {len(status_files)} worker task(s) ({summary}); /board shows details.")
+        lines.append(f"orchestra: {len(status_files)} worker task(s) ({summary}); /harness:board shows details.")
 
-    if not os.path.isfile(os.path.join(root, "CLAUDE.md")) and branch:
-        lines.append("No project CLAUDE.md yet; suggest /setup-project once.")
+    has_rules = any(os.path.isfile(os.path.join(root, *p)) for p in (("CLAUDE.md",), (".claude", "CLAUDE.md"), ("AGENTS.md",)))
+    if not has_rules and branch:
+        lines.append("No project CLAUDE.md yet; suggest /harness:setup-project once.")
 
     if lines:
         print("[harness] " + " | ".join(lines))

@@ -12,6 +12,6 @@ You are the PARENT session. Args: $ARGUMENTS
 Output:
 1. A table: task | state | summary | updated | blockers (yes/no).
 2. Each open question from workers, quoted in one line, with your proposed answer. Ask the user to confirm before sending it via `answer`.
-3. Next actions: tasks whose dependencies are now done and can be spawned (`hs-spawn`), and tasks ready for /integrate.
+3. Next actions: tasks whose dependencies are now done and can be spawned (`hs-spawn`), and tasks ready for /harness:integrate.
 
 Keep the whole reply under ~25 lines. Flag a status whose `updated:` is old relative to the others as possibly stalled.

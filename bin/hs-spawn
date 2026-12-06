@@ -18,7 +18,7 @@ REPO_NAME="$(basename "$MAIN")"
 WT="$(dirname "$MAIN")/$REPO_NAME-$TASK"
 BRANCH="hs/$TASK"
 
-[ -f "$BRIEF" ] || { echo "brief not found: $BRIEF (run /orchestrate first)"; exit 1; }
+[ -f "$BRIEF" ] || { echo "brief not found: $BRIEF (run /harness:orchestrate first)"; exit 1; }
 [ "$ROOT" = "$MAIN" ] || echo "note: using main worktree $MAIN"
 
 if [ -d "$WT" ]; then
@@ -36,10 +36,10 @@ if [ -x "$MAIN/.claude/worktree-setup.sh" ]; then
   (cd "$WT" && "$MAIN/.claude/worktree-setup.sh") || echo "warning: worktree-setup.sh failed; worker should run setup itself"
 fi
 
-CMD="cd \"$WT\" && claude \"/worker $BRIEF\""
+CMD="cd \"$WT\" && claude \"/harness:worker $BRIEF\""
 
 if [ -n "${TMUX:-}" ]; then
-  tmux new-window -n "$TASK" -c "$WT" "claude \"/worker $BRIEF\"; exec \$SHELL"
+  tmux new-window -n "$TASK" -c "$WT" "claude \"/harness:worker $BRIEF\"; exec \$SHELL"
   echo "spawned $TASK in tmux window '$TASK' ($WT, branch $BRANCH)"
 elif [ "${HS_TERMINAL:-}" = "terminal" ] && command -v osascript >/dev/null; then
   osascript -e "tell application \"Terminal\" to do script \"$(printf '%s' "$CMD" | sed 's/"/\\"/g')\""
