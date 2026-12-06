@@ -8,14 +8,12 @@ Repo ini sekaligus **marketplace** dan **plugin**, jadi cukup bagikan link GitHu
 
 ## Instalasi
 
-Ganti `OWNER/REPO` dengan repo GitHub ini.
-
 ### Untuk satu project (disarankan)
 
 Jalankan di folder project:
 
 ```bash
-claude plugin marketplace add OWNER/REPO --scope project
+claude plugin marketplace add mukhtarfauzi/claude-harness --scope project
 ```
 
 ```bash
@@ -29,7 +27,7 @@ sekali saja. Plugin hanya aktif setelah folder project dipercaya (trust) di Clau
 ### Untuk semua project di komputermu
 
 ```bash
-claude plugin marketplace add OWNER/REPO
+claude plugin marketplace add mukhtarfauzi/claude-harness
 ```
 
 ```bash
@@ -39,7 +37,7 @@ claude plugin install harness@claude-harness
 ### Dari dalam sesi Claude Code
 
 ```
-/plugin marketplace add OWNER/REPO
+/plugin marketplace add mukhtarfauzi/claude-harness
 /plugin install harness@claude-harness
 ```
 
@@ -135,3 +133,7 @@ Kalau worktree baru butuh setup (misalnya `flutter pub get`, `npm ci`, `go mod d
 - Validasi: `claude plugin validate .`
 - Rilis: naikkan `version` di `.claude-plugin/plugin.json`, lalu push. Pengguna yang sudah memasang memperbarui
   dengan `claude plugin marketplace update claude-harness`. Tanpa menaikkan versi, mereka tetap memakai salinan lama.
+
+## Lisensi
+
+MIT, lihat [LICENSE](LICENSE).

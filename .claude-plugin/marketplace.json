@@ -3,7 +3,8 @@
   "name": "claude-harness",
   "description": "claude-harness: a token-lean Claude Code workflow plugin.",
   "owner": {
-    "name": "claude-harness"
+    "name": "Mukhtar Fauzi",
+    "url": "https://github.com/mukhtarfauzi"
   },
   "plugins": [
     {

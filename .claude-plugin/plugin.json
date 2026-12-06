@@ -3,5 +3,20 @@
   "name": "harness",
   "version": "2.0.0",
   "description": "Token-lean working rules, machine-enforced guardrails (guard + auto-format hooks), handoff/pickup, a cheap explorer and a reviewer subagent, and parent/worker session orchestration over git worktrees.",
-  "keywords": ["workflow", "guardrails", "hooks", "handoff", "orchestration", "worktree", "token-efficiency"]
+  "author": {
+    "name": "Mukhtar Fauzi",
+    "url": "https://github.com/mukhtarfauzi"
+  },
+  "homepage": "https://github.com/mukhtarfauzi/claude-harness",
+  "repository": "https://github.com/mukhtarfauzi/claude-harness",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "guardrails",
+    "hooks",
+    "handoff",
+    "orchestration",
+    "worktree",
+    "token-efficiency"
+  ]
 }
