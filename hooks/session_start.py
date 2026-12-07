@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""SessionStart hook: inject the harness working rules plus one status line (stdout goes to Claude).
+"""SessionStart hook: inject the pragmatist working rules plus one status line (stdout goes to Claude).
 
 The rules (rules/core.md) replace a global CLAUDE.md, which a plugin cannot ship. They are
-skipped on `resume` (already in the transcript) and can be turned off with HARNESS_RULES=0.
+skipped on `resume` (already in the transcript) and can be turned off with PRAGMATIST_RULES=0 (or the older HARNESS_RULES=0).
 Everything here is paid for on every session, so keep it short.
 """
 import glob
@@ -29,7 +29,7 @@ def main():
     cwd = data.get("cwd") or os.getcwd()
     lines = []
 
-    if data.get("source") != "resume" and os.environ.get("HARNESS_RULES") != "0":
+    if data.get("source") != "resume" and "0" not in (os.environ.get("PRAGMATIST_RULES"), os.environ.get("HARNESS_RULES")):
         rules = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rules", "core.md")
         try:
             with open(rules, encoding="utf-8") as f:
@@ -46,7 +46,7 @@ def main():
     root = git(["rev-parse", "--show-toplevel"], cwd) or cwd
     handoff = os.path.join(root, ".claude", "handoff.md")
     if os.path.isfile(handoff):
-        lines.append("A handoff from a previous session exists at .claude/handoff.md; offer /harness:pickup if the user's task matches.")
+        lines.append("A handoff from a previous session exists at .claude/handoff.md; offer /pragmatist:pickup if the user's task matches.")
 
     status_files = glob.glob(os.path.join(root, ".claude", "orchestra", "status", "*.md"))
     if status_files:
@@ -60,14 +60,14 @@ def main():
                 s = "unknown"
             states[s] = states.get(s, 0) + 1
         summary = ", ".join(f"{v} {k}" for k, v in sorted(states.items()))
-        lines.append(f"orchestra: {len(status_files)} worker task(s) ({summary}); /harness:board shows details.")
+        lines.append(f"orchestra: {len(status_files)} worker task(s) ({summary}); /pragmatist:board shows details.")
 
     has_rules = any(os.path.isfile(os.path.join(root, *p)) for p in (("CLAUDE.md",), (".claude", "CLAUDE.md"), ("AGENTS.md",)))
     if not has_rules and branch:
-        lines.append("No project CLAUDE.md yet; suggest /harness:setup-project once.")
+        lines.append("No project CLAUDE.md yet; suggest /pragmatist:setup-project once.")
 
     if lines:
-        print("[harness] " + " | ".join(lines))
+        print("[pragmatist] " + " | ".join(lines))
 
 
 if __name__ == "__main__":

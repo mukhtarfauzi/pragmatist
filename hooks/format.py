@@ -3,7 +3,7 @@
 
 Runs only formatters that are already installed (never downloads anything) and
 never blocks Claude: any failure is ignored. Opt out per project by creating
-`.claude/no-format`, or globally with HARNESS_FORMAT=0.
+`.claude/no-format`, or globally with PRAGMATIST_FORMAT=0 (or the older HARNESS_FORMAT=0).
 """
 import json
 import os
@@ -31,7 +31,7 @@ def run(cmd, cwd):
 
 
 def main():
-    if os.environ.get("HARNESS_FORMAT") == "0":
+    if "0" in (os.environ.get("PRAGMATIST_FORMAT"), os.environ.get("HARNESS_FORMAT")):
         return
     try:
         data = json.load(sys.stdin)

@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "claude-harness",
-  "description": "claude-harness: a token-lean Claude Code workflow plugin.",
+  "name": "pragmatist",
+  "description": "pragmatist: a token-lean Claude Code workflow plugin.",
   "owner": {
     "name": "Mukhtar Fauzi",
     "url": "https://github.com/mukhtarfauzi"
   },
   "plugins": [
     {
-      "name": "harness",
+      "name": "pragmatist",
       "source": "./",
       "description": "Token-lean working rules, guard + auto-format hooks, handoff/pickup, explorer/reviewer subagents, and parent/worker session orchestration.",
       "category": "productivity"

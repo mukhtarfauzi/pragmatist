@@ -1,9 +1,9 @@
 ---
-description: One-time harness setup for the current project (project CLAUDE.md, .gitignore entries, project permissions)
+description: One-time pragmatist setup for the current project (project CLAUDE.md, .gitignore entries, project permissions)
 argument-hint: "[optional notes about the project]"
 ---
 
-Set up this project for the claude-harness plugin. User notes: $ARGUMENTS
+Set up this project for the pragmatist plugin. User notes: $ARGUMENTS
 
 1. Detect the stack cheaply. Look only at: the top-level file list, and manifests that exist among
    `go.mod`, `pubspec.yaml`, `Package.swift`, `*.xcodeproj`, `package.json`, `svelte.config.*`,
@@ -15,7 +15,7 @@ Set up this project for the claude-harness plugin. User notes: $ARGUMENTS
    - For a monorepo, also propose a short `CLAUDE.md` inside each app folder (e.g. `apps/mobile/`) holding only that app's commands and conventions.
    - If one exists: do not overwrite. Propose a diff that removes bloat and adds missing commands.
    - Show the draft and wait for OK before writing.
-3. Ensure `.gitignore` contains (append only missing lines, under a `# claude-harness` comment):
+3. Ensure `.gitignore` contains (append only missing lines, under a `# pragmatist` comment):
    `.claude/handoff.md`, `.claude/orchestra/`, `.claude/settings.local.json`, `.claude/no-format`.
 4. Permissions (a plugin cannot ship them, so they live in the project). Propose additions to
    `.claude/settings.json` `permissions.allow` for this project's real read-only and check commands only, e.g.

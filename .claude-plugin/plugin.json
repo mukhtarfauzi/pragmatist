@@ -1,14 +1,14 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "harness",
-  "version": "2.0.0",
+  "name": "pragmatist",
+  "version": "3.0.0",
   "description": "Token-lean working rules, machine-enforced guardrails (guard + auto-format hooks), handoff/pickup, a cheap explorer and a reviewer subagent, and parent/worker session orchestration over git worktrees.",
   "author": {
     "name": "Mukhtar Fauzi",
     "url": "https://github.com/mukhtarfauzi"
   },
-  "homepage": "https://github.com/mukhtarfauzi/claude-harness",
-  "repository": "https://github.com/mukhtarfauzi/claude-harness",
+  "homepage": "https://github.com/mukhtarfauzi/pragmatist",
+  "repository": "https://github.com/mukhtarfauzi/pragmatist",
   "license": "MIT",
   "keywords": [
     "workflow",

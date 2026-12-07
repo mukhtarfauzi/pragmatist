@@ -3,7 +3,7 @@
 
 Context % comes from the status-line JSON when Claude Code provides it; otherwise
 it is estimated from the last assistant turn's token usage in the transcript.
-Colors: green < 50%, yellow < 75%, red >= 75% (time to /harness:handoff + /clear or /compact).
+Colors: green < 50%, yellow < 75%, red >= 75% (time to /pragmatist:handoff + /clear or /compact).
 """
 import json
 import os

@@ -1,5 +1,5 @@
 {
-  "description": "claude-harness: inject working rules at session start, guard risky commands and secret reads, format edited files.",
+  "description": "pragmatist: inject working rules at session start, guard risky commands and secret reads, format edited files.",
   "hooks": {
     "SessionStart": [
       {

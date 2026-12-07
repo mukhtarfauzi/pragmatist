@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews a git diff for correctness, security and convention issues and returns a short prioritized list. Use for /harness:check or before a commit/PR, so the review reading does not fill the main session's context.
+description: Reviews a git diff for correctness, security and convention issues and returns a short prioritized list. Use for /pragmatist:check or before a commit/PR, so the review reading does not fill the main session's context.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

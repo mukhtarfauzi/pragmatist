@@ -1,4 +1,4 @@
-# claude-harness
+# pragmatist
 
 Plugin Claude Code untuk kerja yang hemat token tanpa menurunkan kualitas: aturan kerja ringkas,
 guardrail yang dijalankan mesin, `handoff`/`pickup`, subagent murah untuk pencarian dan review, serta pola
@@ -13,11 +13,11 @@ Repo ini sekaligus **marketplace** dan **plugin**, jadi cukup bagikan link GitHu
 Jalankan di folder project:
 
 ```bash
-claude plugin marketplace add mukhtarfauzi/claude-harness --scope project
+claude plugin marketplace add mukhtarfauzi/pragmatist --scope project
 ```
 
 ```bash
-claude plugin install harness@claude-harness --scope project
+claude plugin install pragmatist@pragmatist --scope project
 ```
 
 Ini menulis `extraKnownMarketplaces` dan `enabledPlugins` ke `.claude/settings.json` milik project.
@@ -27,18 +27,18 @@ sekali saja. Plugin hanya aktif setelah folder project dipercaya (trust) di Clau
 ### Untuk semua project di komputermu
 
 ```bash
-claude plugin marketplace add mukhtarfauzi/claude-harness
+claude plugin marketplace add mukhtarfauzi/pragmatist
 ```
 
 ```bash
-claude plugin install harness@claude-harness
+claude plugin install pragmatist@pragmatist
 ```
 
 ### Dari dalam sesi Claude Code
 
 ```
-/plugin marketplace add mukhtarfauzi/claude-harness
-/plugin install harness@claude-harness
+/plugin marketplace add mukhtarfauzi/pragmatist
+/plugin install pragmatist@pragmatist
 ```
 
 Panel install akan menanyakan scope: `user` (semua project), `project` (dibagikan lewat git), atau
@@ -47,7 +47,7 @@ Panel install akan menanyakan scope: `user` (semua project), `project` (dibagika
 ### Coba tanpa install
 
 ```bash
-claude --plugin-dir ~/claude-harness
+claude --plugin-dir /path/ke/pragmatist
 ```
 
 Butuh `python3` dan `git`. Opsional: `tmux` dan formatter masing-masing stack.
@@ -64,22 +64,22 @@ Butuh `python3` dan `git`. Opsional: `tmux` dan formatter masing-masing stack.
 | Commands | `commands/*.md` | lihat tabel di bawah |
 | Skill | `skills/session-orchestration/` | protokol parent/worker + template brief dan status |
 | Script | `bin/hs-spawn` | bikin worktree + buka sesi worker (tmux / Terminal / iTerm); otomatis ada di PATH tool Bash selama plugin aktif |
-| Statusline | `statusline/statusline.py` | model, folder, branch, ctx % berwarna, biaya sesi (dipasang lewat `/harness:statusline`) |
+| Statusline | `statusline/statusline.py` | model, folder, branch, ctx % berwarna, biaya sesi (dipasang lewat `/pragmatist:statusline`) |
 
 ### Commands
 
-Semua command plugin memakai awalan `harness:`.
+Semua command plugin memakai awalan `pragmatist:`.
 
 | Command | Kapan dipakai |
 |---|---|
-| `/harness:setup-project` | sekali per project: CLAUDE.md project, entri `.gitignore`, permission project |
-| `/harness:handoff` → `/clear` → `/harness:pickup` | pindah ke konteks bersih tanpa kehilangan progres (cara hemat paling ampuh) |
-| `/harness:check [base]` | review diff lewat subagent reviewer |
-| `/harness:orchestrate <tugas>` | (parent) pecah tugas besar jadi 2–4 worker paralel |
-| `/harness:worker <brief>` | (worker) dijalankan otomatis oleh `hs-spawn` |
-| `/harness:board` · `/harness:board answer T2 <pesan>` | (parent) lihat progres dari file status; jawab pertanyaan worker |
-| `/harness:integrate` | (parent) merge branch worker sesuai urutan dependency, verifikasi, bersih-bersih |
-| `/harness:statusline` | sekali per komputer: pasang statusline ke `~/.claude/settings.json` |
+| `/pragmatist:setup-project` | sekali per project: CLAUDE.md project, entri `.gitignore`, permission project |
+| `/pragmatist:handoff` → `/clear` → `/pragmatist:pickup` | pindah ke konteks bersih tanpa kehilangan progres (cara hemat paling ampuh) |
+| `/pragmatist:check [base]` | review diff lewat subagent reviewer |
+| `/pragmatist:orchestrate <tugas>` | (parent) pecah tugas besar jadi 2–4 worker paralel |
+| `/pragmatist:worker <brief>` | (worker) dijalankan otomatis oleh `hs-spawn` |
+| `/pragmatist:board` · `/pragmatist:board answer T2 <pesan>` | (parent) lihat progres dari file status; jawab pertanyaan worker |
+| `/pragmatist:integrate` | (parent) merge branch worker sesuai urutan dependency, verifikasi, bersih-bersih |
+| `/pragmatist:statusline` | sekali per komputer: pasang statusline ke `~/.claude/settings.json` |
 
 ## Yang tidak bisa dibawa plugin
 
@@ -87,26 +87,26 @@ Plugin Claude Code tidak bisa memasang permission rules, `statusLine`, atau CLAU
 
 - **CLAUDE.md global** → `rules/core.md` disuntikkan oleh hook SessionStart (dilewati saat `resume`).
 - **Deny rules** (baca secret, force-push) → ditangani hook `guard.py`.
-- **Allow rules** (perintah aman tanpa prompt) → `/harness:setup-project` menuliskannya ke `.claude/settings.json` project.
-- **Statusline** → `/harness:statusline` menyalin script ke `~/.claude/` dan mengatur `statusLine`. Statusline hanya tampil di CLI terminal.
+- **Allow rules** (perintah aman tanpa prompt) → `/pragmatist:setup-project` menuliskannya ke `.claude/settings.json` project.
+- **Statusline** → `/pragmatist:statusline` menyalin script ke `~/.claude/` dan mengatur `statusLine`. Statusline hanya tampil di CLI terminal.
 
 ## Alur harian (single session)
 
-1. Buka project. Kalau project belum punya CLAUDE.md, jalankan `/harness:setup-project`.
+1. Buka project. Kalau project belum punya CLAUDE.md, jalankan `/pragmatist:setup-project`.
 2. Kerja seperti biasa. Format dan guard jalan otomatis.
-3. Konteks sudah penuh atau ganti topik → `/harness:handoff`, `/clear`, `/harness:pickup`.
-4. Sebelum commit → `/harness:check`.
+3. Konteks sudah penuh atau ganti topik → `/pragmatist:handoff`, `/clear`, `/pragmatist:pickup`.
+4. Sebelum commit → `/pragmatist:check`.
 
 ## Alur parent + worker
 
 ```
 terminal 1 (parent, main worktree)        terminal 2..n (worker, worktree sendiri)
-/harness:orchestrate "fitur X: API Go + app Flutter + web"
+/pragmatist:orchestrate "fitur X: API Go + app Flutter + web"
   → kontrak + tabel tugas → kamu OK
-  → tulis brief, jalankan hs-spawn T1..T3  ─────▶  claude "/harness:worker …/tasks/T1.md"
-/harness:board  ◀── baca status/T*.md      ◀─────  update status di tiap checkpoint
-/harness:board answer T2 "pakai endpoint v2" ──▶  baca inbox/T2.md di checkpoint berikutnya
-/harness:integrate → merge hs/T1..T3, verifikasi, tanya sebelum hapus worktree
+  → tulis brief, jalankan hs-spawn T1..T3  ─────▶  claude "/pragmatist:worker …/tasks/T1.md"
+/pragmatist:board  ◀── baca status/T*.md      ◀─────  update status di tiap checkpoint
+/pragmatist:board answer T2 "pakai endpoint v2" ──▶  baca inbox/T2.md di checkpoint berikutnya
+/pragmatist:integrate → merge hs/T1..T3, verifikasi, tanya sebelum hapus worktree
 ```
 
 Prinsipnya: **kamu** yang melihat semua sesi; **parent** hanya membaca file status pendek. Dengan begitu
@@ -121,18 +121,31 @@ Kalau worktree baru butuh setup (misalnya `flutter pub get`, `npm ci`, `go mod d
 
 ## Kustomisasi
 
-- Matikan aturan yang disuntikkan: `export HARNESS_RULES=0`.
-- Matikan format otomatis: per project `touch .claude/no-format`; global `export HARNESS_FORMAT=0`.
-- Per project, CLAUDE.md dan `.claude/settings.json` milik project selalu mengalahkan harness.
+- Matikan aturan yang disuntikkan: `export PRAGMATIST_RULES=0` (`HARNESS_RULES=0` tetap berlaku).
+- Matikan format otomatis: per project `touch .claude/no-format`; global `export PRAGMATIST_FORMAT=0` (`HARNESS_FORMAT=0` tetap berlaku).
+- Per project, CLAUDE.md dan `.claude/settings.json` milik project selalu mengalahkan pragmatist.
 - File yang dibaca model (aturan, commands, agents, skill) ditulis dalam bahasa Inggris supaya ringkas;
   Claude tetap membalas dalam bahasa penggunanya.
+
+## Pindah dari `harness`
+
+Sampai versi 2.x plugin ini bernama `harness` (marketplace `claude-harness`). Pemasangan lama tidak
+ikut berganti nama. Lepas yang lama, lalu pasang dengan nama baru:
+
+```bash
+claude plugin uninstall harness@claude-harness
+claude plugin marketplace remove claude-harness
+```
+
+Command berganti awalan dari `/harness:` menjadi `/pragmatist:`. Kalau sebelumnya memasang statusline,
+jalankan `/pragmatist:statusline` sekali lagi.
 
 ## Mengembangkan dan merilis
 
 - Uji lokal: `claude --plugin-dir .`, lalu `/reload-plugins` setelah mengedit.
 - Validasi: `claude plugin validate .`
 - Rilis: naikkan `version` di `.claude-plugin/plugin.json`, lalu push. Pengguna yang sudah memasang memperbarui
-  dengan `claude plugin marketplace update claude-harness`. Tanpa menaikkan versi, mereka tetap memakai salinan lama.
+  dengan `claude plugin marketplace update pragmatist`. Tanpa menaikkan versi, mereka tetap memakai salinan lama.
 
 ## Lisensi
 

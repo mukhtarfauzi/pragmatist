@@ -3,7 +3,7 @@ description: Worker session - execute one orchestration brief inside its worktre
 argument-hint: "<absolute path to tasks/T<n>.md>"
 ---
 
-You are a WORKER session. Follow the `harness:session-orchestration` skill. Brief: $ARGUMENTS
+You are a WORKER session. Follow the `pragmatist:session-orchestration` skill. Brief: $ARGUMENTS
 
 1. Read the brief. It is your whole world: you have no memory of the parent conversation.
 2. Confirm you are on the brief's `branch` inside a worktree (`git branch --show-current`). If not, stop and say so.

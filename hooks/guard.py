@@ -46,7 +46,7 @@ def main():
     if data.get("tool_name") == "Read":
         name = os.path.basename(tool_input.get("file_path", ""))
         if SECRET_FILE.search(name):
-            print("[harness guard] Reading secret files is blocked.", file=sys.stderr)
+            print("[pragmatist guard] Reading secret files is blocked.", file=sys.stderr)
             return 2
         return 0
     cmd = tool_input.get("command", "")
@@ -54,7 +54,7 @@ def main():
         return 0
     for pattern, reason in BLOCK:
         if re.search(pattern, cmd, re.IGNORECASE):
-            print(f"[harness guard] {reason}", file=sys.stderr)
+            print(f"[pragmatist guard] {reason}", file=sys.stderr)
             return 2
     for pattern, reason in ASK:
         if re.search(pattern, cmd, re.IGNORECASE):
@@ -62,7 +62,7 @@ def main():
                 "hookSpecificOutput": {
                     "hookEventName": "PreToolUse",
                     "permissionDecision": "ask",
-                    "permissionDecisionReason": f"[harness guard] {reason}",
+                    "permissionDecisionReason": f"[pragmatist guard] {reason}",
                 }
             }))
             return 0

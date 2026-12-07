@@ -3,7 +3,7 @@ description: Review current changes with the reviewer subagent (keeps review rea
 argument-hint: "[base branch, default main/master merge-base]"
 ---
 
-Delegate to the `harness:reviewer` subagent. Base branch: "$ARGUMENTS" (if empty, use the merge-base with `main`, or `master` if `main` does not exist).
+Delegate to the `pragmatist:reviewer` subagent. Base branch: "$ARGUMENTS" (if empty, use the merge-base with `main`, or `master` if `main` does not exist).
 
 Pass the subagent: the base, and one line on what the change is meant to do (from this conversation).
 
