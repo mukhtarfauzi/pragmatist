@@ -51,3 +51,8 @@ Template for step 2:
 ## Gotchas
 <env setup, flaky tests, platform quirks, codegen steps (e.g. build_runner, sqlc)>
 ```
+
+## Last step: feature docs
+
+Ask whether this project should keep living feature docs with perfectionist. If yes, tell the user
+to type `/perfectionist:perfectionist-setup`; it runs only when the user types it.

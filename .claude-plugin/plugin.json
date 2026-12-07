@@ -18,5 +18,8 @@
     "orchestration",
     "worktree",
     "token-efficiency"
+  ],
+  "dependencies": [
+    "perfectionist"
   ]
 }

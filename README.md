@@ -8,6 +8,9 @@ Repo ini sekaligus **marketplace** dan **plugin**, jadi cukup bagikan link GitHu
 
 ## Instalasi
 
+Memasang pragmatist juga memasang perfectionist (dokumentasi fitur yang hidup). Lihat
+https://github.com/mukhtarfauzi/perfectionist.
+
 ### Untuk satu project (disarankan)
 
 Jalankan di folder project:

@@ -12,6 +12,15 @@
       "source": "./",
       "description": "Token-lean working rules, guard + auto-format hooks, handoff/pickup, explorer/reviewer subagents, and parent/worker session orchestration.",
       "category": "productivity"
+    },
+    {
+      "name": "perfectionist",
+      "source": {
+        "source": "github",
+        "repo": "mukhtarfauzi/perfectionist"
+      },
+      "description": "Living per-feature documentation: one doc per feature, corrected in place, cited against the code.",
+      "category": "productivity"
     }
   ]
 }
