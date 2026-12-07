@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""PreToolUse hook (Bash, Read): block clearly destructive commands and secret reads, ask for risky ones.
+"""PreToolUse hook (Bash, Read, Skill): block clearly destructive commands and secret reads, ask for
+risky ones, and in perfectionist projects deny workflow skills a perfectionist stage replaces.
 
 Exit code 2 blocks the call and shows the reason to Claude.
 A JSON "ask" decision makes Claude Code ask you before running it.
@@ -37,12 +38,62 @@ ASK = [
 ]
 
 
+# Superpowers workflow skills and the perfectionist stage that replaces each one. A skill is denied
+# only once its replacement has shipped: each perfectionist stage adds its entry when it ships.
+#   "brainstorming": "perfectionist-think"                    (perfectionist sub-project 2)
+#   "writing-plans": "perfectionist-plan"                     (sub-project 3)
+#   "executing-plans": "perfectionist-build"                  (sub-project 4)
+#   "subagent-driven-development": "perfectionist-build"      (sub-project 4)
+#   "finishing-a-development-branch": "perfectionist-finish"  (sub-project 5)
+REPLACED_SKILLS = {}
+
+
+def perfectionist_enabled(cwd):
+    """True when the nearest docs/features/README.md up from cwd has a `perfectionist:` key."""
+    d = os.path.abspath(cwd or ".")
+    while True:
+        readme = os.path.join(d, "docs", "features", "README.md")
+        if os.path.isfile(readme):
+            try:
+                with open(readme, encoding="utf-8", errors="replace") as fh:
+                    head = fh.read(4096)
+            except OSError:
+                return False
+            block = re.match(r"^---\s*\n(.*?)\n---", head, re.S)
+            return bool(block and re.search(r"^perfectionist:\s*\S", block.group(1), re.M))
+        parent = os.path.dirname(d)
+        if parent == d:
+            return False
+        d = parent
+
+
+def skill_decision(data, replaced):
+    """Deny payload for a replaced workflow skill in a perfectionist project, else None."""
+    name = str((data.get("tool_input") or {}).get("skill", "")).split(":")[-1]
+    replacement = replaced.get(name)
+    if not replacement or not perfectionist_enabled(data.get("cwd")):
+        return None
+    return {"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "deny",
+        "permissionDecisionReason": (
+            f"[pragmatist guard] This project keeps perfectionist feature docs: "
+            f"use the {replacement} skill instead of {name}."
+        ),
+    }}
+
+
 def main():
     try:
         data = json.load(sys.stdin)
     except Exception:
         return 0
     tool_input = data.get("tool_input") or {}
+    if data.get("tool_name") == "Skill":
+        decision = skill_decision(data, REPLACED_SKILLS)
+        if decision:
+            print(json.dumps(decision))
+        return 0
     if data.get("tool_name") == "Read":
         name = os.path.basename(tool_input.get("file_path", ""))
         if SECRET_FILE.search(name):
