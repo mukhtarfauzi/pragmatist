@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "pragmatist",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Token-lean working rules, machine-enforced guardrails (guard + auto-format hooks), handoff/pickup, a cheap explorer and a reviewer subagent, and parent/worker session orchestration over git worktrees.",
   "author": {
     "name": "Mukhtar Fauzi",

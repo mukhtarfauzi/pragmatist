@@ -41,8 +41,11 @@ class SkillDecisionTest(unittest.TestCase):
     def test_allows_other_skills(self):
         self.assertIsNone(self.decide("pdf", "---\nperfectionist: standard\n---\n"))
 
-    def test_v1_denies_nothing(self):
-        self.assertEqual(guard.REPLACED_SKILLS, {})
+    def test_think_and_plan_replace_their_skills(self):
+        self.assertEqual(guard.REPLACED_SKILLS, {
+            "brainstorming": "perfectionist-think",
+            "writing-plans": "perfectionist-plan",
+        })
 
 
 if __name__ == "__main__":

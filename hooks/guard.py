@@ -40,12 +40,15 @@ ASK = [
 
 # Superpowers workflow skills and the perfectionist stage that replaces each one. A skill is denied
 # only once its replacement has shipped: each perfectionist stage adds its entry when it ships.
-#   "brainstorming": "perfectionist-think"                    (perfectionist sub-project 2)
-#   "writing-plans": "perfectionist-plan"                     (sub-project 3)
+#   "brainstorming": "perfectionist-think"                    (perfectionist sub-project 2) — shipped in perfectionist 0.2.0
+#   "writing-plans": "perfectionist-plan"                     (sub-project 3) — shipped in perfectionist 0.2.0
 #   "executing-plans": "perfectionist-build"                  (sub-project 4)
 #   "subagent-driven-development": "perfectionist-build"      (sub-project 4)
 #   "finishing-a-development-branch": "perfectionist-finish"  (sub-project 5)
-REPLACED_SKILLS = {}
+REPLACED_SKILLS = {
+    "brainstorming": "perfectionist-think",
+    "writing-plans": "perfectionist-plan",
+}
 
 
 def perfectionist_enabled(cwd):
