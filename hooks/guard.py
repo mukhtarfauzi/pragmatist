@@ -81,7 +81,8 @@ def skill_decision(data, replaced):
         "permissionDecision": "deny",
         "permissionDecisionReason": (
             f"[pragmatist guard] This project keeps perfectionist feature docs: "
-            f"use the {replacement} skill instead of {name}."
+            f"use the {replacement} skill instead of {name}. If that skill is not available, "
+            f"update perfectionist to 0.2.0 or later, or type /{name} yourself."
         ),
     }}
 

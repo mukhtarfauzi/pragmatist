@@ -32,7 +32,9 @@ class SkillDecisionTest(unittest.TestCase):
     def test_denies_replaced_skill_in_perfectionist_project(self):
         out = self.decide("superpowers:brainstorming", "---\nperfectionist: standard\n---\n# Features\n")
         self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], "deny")
-        self.assertIn("perfectionist-think", out["hookSpecificOutput"]["permissionDecisionReason"])
+        reason = out["hookSpecificOutput"]["permissionDecisionReason"]
+        self.assertIn("perfectionist-think", reason)
+        self.assertIn("/brainstorming", reason)
 
     def test_allows_in_projects_without_the_key(self):
         self.assertIsNone(self.decide("brainstorming", "# Features\n"))
