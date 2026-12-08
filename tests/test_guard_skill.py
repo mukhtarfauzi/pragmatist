@@ -43,11 +43,21 @@ class SkillDecisionTest(unittest.TestCase):
     def test_allows_other_skills(self):
         self.assertIsNone(self.decide("pdf", "---\nperfectionist: standard\n---\n"))
 
-    def test_think_and_plan_replace_their_skills(self):
+    def test_shipped_stages_replace_their_skills(self):
         self.assertEqual(guard.REPLACED_SKILLS, {
             "brainstorming": "perfectionist-think",
             "writing-plans": "perfectionist-plan",
+            "executing-plans": "perfectionist-build",
+            "subagent-driven-development": "perfectionist-build",
         })
+
+    def test_denies_both_executors_with_build(self):
+        for skill in ("executing-plans", "subagent-driven-development"):
+            data = {"tool_name": "Skill", "tool_input": {"skill": "superpowers:" + skill},
+                    "cwd": self.project("---\nperfectionist: standard\n---\n")}
+            out = guard.skill_decision(data, guard.REPLACED_SKILLS)
+            self.assertEqual(out["hookSpecificOutput"]["permissionDecision"], "deny")
+            self.assertIn("perfectionist-build", out["hookSpecificOutput"]["permissionDecisionReason"])
 
 
 if __name__ == "__main__":

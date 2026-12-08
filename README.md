@@ -11,9 +11,9 @@ Repo ini sekaligus **marketplace** dan **plugin**, jadi cukup bagikan link GitHu
 Memasang pragmatist juga memasang perfectionist (dokumentasi fitur yang hidup). Lihat
 https://github.com/mukhtarfauzi/perfectionist.
 
-Di project yang memakai perfectionist, guard menolak `brainstorming` dan `writing-plans` yang dipanggil
-model dan mengarahkan ke `perfectionist-think` dan `perfectionist-plan`. Skill yang Anda ketik sendiri
-tetap jalan.
+Di project yang memakai perfectionist, guard menolak `brainstorming`, `writing-plans`, `executing-plans`
+dan `subagent-driven-development` yang dipanggil model dan mengarahkan ke `perfectionist-think`,
+`perfectionist-plan` dan `perfectionist-build`. Skill yang Anda ketik sendiri tetap jalan.
 
 ### Untuk satu project (disarankan)
 

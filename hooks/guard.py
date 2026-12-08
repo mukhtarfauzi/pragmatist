@@ -42,12 +42,14 @@ ASK = [
 # only once its replacement has shipped: each perfectionist stage adds its entry when it ships.
 #   "brainstorming": "perfectionist-think"                    (perfectionist sub-project 2) — shipped in perfectionist 0.2.0
 #   "writing-plans": "perfectionist-plan"                     (sub-project 3) — shipped in perfectionist 0.2.0
-#   "executing-plans": "perfectionist-build"                  (sub-project 4)
-#   "subagent-driven-development": "perfectionist-build"      (sub-project 4)
+#   "executing-plans": "perfectionist-build"                  (sub-project 4) — shipped in perfectionist 0.3.0
+#   "subagent-driven-development": "perfectionist-build"      (sub-project 4) — shipped in perfectionist 0.3.0
 #   "finishing-a-development-branch": "perfectionist-finish"  (sub-project 5)
 REPLACED_SKILLS = {
     "brainstorming": "perfectionist-think",
     "writing-plans": "perfectionist-plan",
+    "executing-plans": "perfectionist-build",
+    "subagent-driven-development": "perfectionist-build",
 }
 
 
@@ -82,7 +84,7 @@ def skill_decision(data, replaced):
         "permissionDecisionReason": (
             f"[pragmatist guard] This project keeps perfectionist feature docs: "
             f"use the {replacement} skill instead of {name}. If that skill is not available, "
-            f"update perfectionist to 0.2.0 or later, or type /{name} yourself."
+            f"update perfectionist to its latest version, or type /{name} yourself."
         ),
     }}
 
